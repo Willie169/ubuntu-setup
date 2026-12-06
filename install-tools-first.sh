@@ -1484,26 +1484,12 @@ chmod +x yt-dlp
 mv yt-dlp ~/.local/bin/
 curl -LsSf https://astral.sh/uv/install.sh | sh
 if [ "$TEST" -eq 0 ]; then
-  for pkg in autopep8 gallery-dl gh2md img2pdf jupyterlab jupytext libretranslate meson notebook pylatexenc tldr xmljson yamllint; do
+  for pkg in autopep8 gallery-dl gh2md img2pdf jupyterlab jupytext meson notebook pylatexenc tldr xmljson yamllint; do
     uv tool install "$pkg"
   done
   uv tool install fdroidserver
   uv tool install 'git+https://github.com/jpstotz/better-adb-sync#BetterADBSync'
 fi
-cat >~/.config/systemd/user/libretranslate.service <<EOF
-[Unit]
-Description=LibreTranslate
-
-[Service]
-ExecStart=$HOME/.local/bin/libretranslate
-Restart=always
-RestartSec=5
-
-[Install]
-WantedBy=default.target
-EOF
-systemctl --user daemon-reload
-[ "$TEST" -eq 0 ] && systemctl --user enable --now libretranslate
 wget --tries=100 --retry-connrefused --waitretry=5 https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
 bash Miniforge3-Linux-x86_64.sh -b -p "$HOME/conda"
 rm Miniforge3-Linux-x86_64.sh*
