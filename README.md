@@ -941,4 +941,4 @@ Refer to [winapps-org/winapps] for more information.
 
 ## License
 
-This repository is licensed under GNU General Public License General Public License, see [LICENSE.md](LICENSE.md) for details.
+This repository is licensed under [Mozilla Public License Version 2.0](LICENSE.md).
