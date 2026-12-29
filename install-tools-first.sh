@@ -1715,22 +1715,12 @@ WantedBy=default.target
 EOF
 sudo systemctl daemon-reload
 [ "$FULL" -eq 1 ] || sudo systemctl enable --now typetype
-wget --tries=100 --retry-connrefused --waitretry=5 -O studio.html https://developer.android.com/studio
-# shellcheck disable=2155
-export CMDLINETOOLS="$(awk '/<table class="download">/ { count++ }
-count >= 2 {
-  if (match($0, /commandlinetools-linux-.*zip/)) {
-    print substr($0, RSTART, RLENGTH)
-    exit
-  }
-}' studio.html)"
-rm studio.html*
-wget --tries=100 --retry-connrefused --waitretry=5 "https://dl.google.com/android/repository/${CMDLINETOOLS}"
-unzip "$CMDLINETOOLS"
+wget --tries=100 --retry-connrefused --waitretry=5 "https://dl.google.com/android/repository/commandlinetools-linux_latest.zip"
+unzip "commandlinetools-linux_latest.zip"
 mkdir -p ~/Android/Sdk/cmdline-tools/latest
 mv cmdline-tools/* ~/Android/Sdk/cmdline-tools/latest
 rm -r cmdline-tools
-rm "$CMDLINETOOLS"*
+rm "commandlinetools-linux_latest.zip"*
 cd ~/Android/Sdk/cmdline-tools/latest/bin || exit
 echo y | ./sdkmanager "platform-tools"
 cd ~ || exit
