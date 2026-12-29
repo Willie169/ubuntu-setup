@@ -1546,10 +1546,10 @@ Signed-By: /etc/apt/keyrings/zabbly.asc
 sudo apt update
 sudo DEBIAN_FRONTEND=noninteractive apt install incus -y -o Dpkg::Options::="--force-confnew" -o Dpkg::Options::="--force-overwrite"
 sudo adduser "$USER" incus-admin
-if findmnt -no FSTYPE / | grep -q btrfs; then
+if grep -q btrfs < <(findmnt -no FSTYPE /); then
   sudo DEBIAN_FRONTEND=noninteractive apt install btrfs-progs -y -o Dpkg::Options::="--force-confnew" -o Dpkg::Options::="--force-overwrite"
   STORAGE_DRIVER=btrfs
-elif findmnt -no FSTYPE / | grep -q zfs; then
+elif grep -q zfs < <(findmnt -no FSTYPE /); then
   sudo DEBIAN_FRONTEND=noninteractive apt install zfsutils-linux -y -o Dpkg::Options::="--force-confnew" -o Dpkg::Options::="--force-overwrite"
   STORAGE_DRIVER=zfs
 else
@@ -1750,7 +1750,7 @@ sudo DEBIAN_FRONTEND=noninteractive apt install libeigen3-dev libzip-dev zlib1g-
 sudo DEBIAN_FRONTEND=noninteractive apt install clinfo ocl-icd-opencl-dev -y -o Dpkg::Options::="--force-confnew" -o Dpkg::Options::="--force-overwrite"
 git clone --depth=1 https://github.com/lightvector/KataGo.git
 cd KataGo/cpp || exit
-if clinfo -l | grep -q 'Platform'; then
+if grep -q 'Platform' < <(clinfo -l); then
   cmake . -G Ninja -DUSE_BACKEND=OPENCL
 else
   cmake . -G Ninja -DUSE_BACKEND=EIGEN
