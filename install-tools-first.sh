@@ -1720,6 +1720,12 @@ rm "commandlinetools-linux_latest.zip"*
 cd ~/Android/Sdk/cmdline-tools/latest/bin || exit
 echo y | ./sdkmanager "platform-tools"
 cd ~ || exit
+gh_release -w --wget_option '--tries=100 --retry-connrefused --waitretry=5' arwidcool/BetterSPICE 'BetterSPICE-*-Linux-Full-amd64.deb'
+sudo DEBIAN_FRONTEND=noninteractive apt install ./BetterSPICE-*-Linux-Full-amd64.deb -y -o Dpkg::Options::="--force-confnew" -o Dpkg::Options::="--force-overwrite"
+rm ./BetterSPICE-*-Linux-Full-amd64.deb*
+gh_release -w --wget_option '--tries=100 --retry-connrefused --waitretry=5' Circuit2TikZ/CircuiTikZ-Designer 'circuitikz-designer_*_amd64.deb'
+sudo DEBIAN_FRONTEND=noninteractive apt install ./circuitikz-designer_*_amd64.deb -y -o Dpkg::Options::="--force-confnew" -o Dpkg::Options::="--force-overwrite"
+rm ./circuitikz-designer_*_amd64.deb*
 sudo tee /etc/udev/rules.d/52-xilinx-usb.rules >/dev/null <<'EOF'
 SUBSYSTEM=="usb", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6010", MODE="0666", GROUP="plugdev"
 EOF
